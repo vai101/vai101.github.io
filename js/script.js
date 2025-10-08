@@ -1,6 +1,4 @@
-// --- IMPORTANT: CONFIGURATION ---
-// Replace 'YOUR_GITHUB_USERNAME' with your actual GitHub username.
-const GITHUB_USERNAME = 'vai101'; 
+const GITHUB_USERNAME = 'vai101'; // <-- Make sure this is your username!
 // -----------------------------
 
 // Mobile Menu Toggle
@@ -42,7 +40,9 @@ async function fetchGithubProjects() {
                     </a>
                 </div>
             `;
-            projectsContainer.innerHTML += projectCard;
+            if (projectsContainer) {
+                projectsContainer.innerHTML += projectCard;
+            }
         });
 
     } catch (error) {
@@ -57,9 +57,17 @@ async function fetchGithubProjects() {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-            behavior: 'smooth'
-        });
+        
+        const href = this.getAttribute('href');
+
+        // *** THIS IS THE FIX ***
+        // We check if the href is more than just a "#" before trying to scroll.
+        if (href && href.length > 1) {
+            document.querySelector(href).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
         // Close mobile menu on link click
         if (!mobileMenu.classList.contains('hidden')) {
             mobileMenu.classList.add('hidden');
