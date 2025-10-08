@@ -1,6 +1,6 @@
 // --- IMPORTANT: CONFIGURATION ---
 // Replace 'YOUR_GITHUB_USERNAME' with your actual GitHub username.
-const GITHUB_USERNAME = 'google'; 
+const GITHUB_USERNAME = 'vai101'; 
 // -----------------------------
 
 // Mobile Menu Toggle
