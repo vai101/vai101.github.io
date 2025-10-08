@@ -1,14 +1,12 @@
-const GITHUB_USERNAME = 'vai101'; // <-- Make sure this is your username!
-// -----------------------------
+const GITHUB_USERNAME = 'vai101'; 
 
-// Mobile Menu Toggle
+
 const mobileMenuButton = document.getElementById('mobile-menu-button');
 const mobileMenu = document.getElementById('mobile-menu');
 mobileMenuButton.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
 });
 
-// GitHub Projects Fetching
 const projectsContainer = document.getElementById('github-projects');
 const loader = document.getElementById('loader');
 
@@ -21,10 +19,9 @@ async function fetchGithubProjects() {
         const repos = await response.json();
         
         if (loader) {
-            loader.style.display = 'none'; // Hide loader
+            loader.style.display = 'none'; 
         }
         
-        // Display up to 6 most recent projects
         repos.slice(0, 6).forEach(repo => {
             const projectCard = `
                 <div class="project-card glass-effect p-6 rounded-lg flex flex-col justify-between">
@@ -53,27 +50,22 @@ async function fetchGithubProjects() {
     }
 }
 
-// Smooth scrolling for navigation links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         
         const href = this.getAttribute('href');
 
-        // *** THIS IS THE FIX ***
-        // We check if the href is more than just a "#" before trying to scroll.
         if (href && href.length > 1) {
             document.querySelector(href).scrollIntoView({
                 behavior: 'smooth'
             });
         }
 
-        // Close mobile menu on link click
         if (!mobileMenu.classList.contains('hidden')) {
             mobileMenu.classList.add('hidden');
         }
     });
 });
 
-// Run the function to fetch projects when the page loads
 fetchGithubProjects();

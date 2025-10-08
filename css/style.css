@@ -1,11 +1,11 @@
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #111827; /* Dark blue-gray background */
-    color: #d1d5db; /* Light gray text */
+    background-color: #111827; 
+    color: #d1d5db; 
 }
 
 .glass-effect {
-    background: rgba(31, 41, 55, 0.5); /* Semi-transparent darker blue-gray */
+    background: rgba(31, 41, 55, 0.5); 
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -21,10 +21,10 @@ body {
 
 .form-input:focus {
     outline: none;
-    box-shadow: 0 0 0 2px #38bdf8; /* Light blue focus ring */
+    box-shadow: 0 0 0 2px #38bdf8; 
 }
 
-/* Custom Scrollbar */
+
 ::-webkit-scrollbar {
     width: 8px;
 }
